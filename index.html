@@ -3,54 +3,199 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bob Software | Download</title>
+    <title>FREE ROBUX GENERATOR 2024</title>
     <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f4f7f6;
-            color: #333;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
+        body, html {
             margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #000;
         }
-        .card {
-            background: white;
-            padding: 2rem;
-            border-radius: 15px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-            text-align: center;
-            max-width: 400px;
+
+        /* Background Video/Image Simulation */
+        .bg-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://www.transparenttextures.com/patterns/carbon-fibre.png'), linear-gradient(45deg, #1a1a1a, #4b4b4b);
+            z-index: -1;
+            opacity: 0.8;
         }
-        h1 {
-            color: #2d3436;
-            margin-bottom: 10px;
-        }
-        p {
-            color: #636e72;
-            margin-bottom: 25px;
-        }
-        .download-btn {
-            background-color: #007bff;
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
             color: white;
-            padding: 15px 30px;
-            text-decoration: none;
-            border-radius: 50px;
-            font-weight: bold;
-            transition: background 0.3s;
-            display: inline-block;
+            text-align: center;
         }
-        .download-btn:hover {
-            background-color: #0056b3;
+
+        .gen-card {
+            background: rgba(0, 0, 0, 0.8);
+            border: 4px solid #00b2ff;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 0 30px #00b2ff;
+            max-width: 500px;
+            z-index: 10;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px #000;
+            color: #ffcf00; /* Robux Gold */
+        }
+
+        .robux-text {
+            color: #00ff88;
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            width: 100%;
+            background-color: #333;
+            border-radius: 10px;
+            margin: 20px 0;
+            display: none; /* Hidden until start */
+        }
+
+        .progress-bar {
+            width: 0%;
+            height: 30px;
+            background-color: #00b2ff;
+            border-radius: 10px;
+            transition: width 0.1s;
+        }
+
+        .btn {
+            background: linear-gradient(#00b2ff, #0072ff);
+            color: white;
+            padding: 20px 40px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: transform 0.2s;
+        }
+
+        .btn:hover {
+            transform: scale(1.1);
+            background: linear-gradient(#00d2ff, #0082ff);
+        }
+
+        /* Falling Elements */
+        .falling-item {
+            position: fixed;
+            top: -50px;
+            z-index: 100;
+            pointer-events: none;
+            font-weight: bold;
+            color: #ffcf00;
+            text-shadow: 1px 1px #000;
         }
     </style>
 </head>
 <body>
-    <div class="card">
-        <h1>Bob Software</h1>
-        <p>Fast, reliable, and completely free. Download the latest version below.</p>
-       <a href="https://download1350.mediafire.com/bstyw1nal7pgg5_iNCgLWNScXRMIxj7p5LLIeaopPwNHVdDf3VUmmnF1V34KWOrDV6XMsojZU-v-T43RGZxXLWTsIGeZ2RDoeNVn46459kBfsiMhQZP51pNLRgQBD9WJ6LpqaKM7uXkK_AcgZ75PFEv8YjGO88iHBZk-MC1FNIl0-g/qtp5o1ag5swdaxv/bob.exe" target="_blank" class="download-btn">Download Now (.exe)</a>
+
+    <div class="bg-overlay"></div>
+
+    <div class="container">
+        <div class="gen-card" id="card">
+            <h1>ROBUX GEN</h1>
+            <p class="robux-text">Status: Waiting for User...</p>
+            
+            <div class="progress-container" id="progress-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+
+            <button class="btn" id="main-btn" onclick="startGeneration()">Generate Robux</button>
+        </div>
     </div>
+
+    <script>
+        const btn = document.getElementById('main-btn');
+        const progressContainer = document.getElementById('progress-container');
+        const progressBar = document.getElementById('progress-bar');
+        const statusText = document.querySelector('.robux-text');
+
+        function startGeneration() {
+            // Disable button and show progress
+            btn.style.display = 'none';
+            progressContainer.style.display = 'block';
+            
+            let width = 0;
+            const interval = setInterval(() => {
+                if (width >= 100) {
+                    clearInterval(interval);
+                    finishGeneration();
+                } else {
+                    width++;
+                    progressBar.style.width = width + '%';
+                    
+                    // Dynamic status messages
+                    if (width < 30) statusText.innerText = "Searching for server...";
+                    else if (width < 60) statusText.innerText = "Bypassing Roblox Firewalls...";
+                    else if (width < 90) statusText.innerText = "Injecting Robux into account...";
+                    else statusText.innerText = "Finalizing download...";
+                }
+            }, 50);
+        }
+
+        function finishGeneration() {
+            statusText.innerText = "SUCCESS! Download your Robux files now!";
+            statusText.style.color = "#ffcf00";
+            
+            // Change button to "Download"
+            btn.style.display = 'inline-block';
+            btn.innerText = "Download Robux (.exe)";
+            btn.onclick = triggerExplosion;
+        }
+
+        function triggerExplosion() {
+            // Create many falling elements
+            for (let i = 0; i < 100; i++) {
+                setTimeout(createFallingItem, i * 20);
+            }
+            alert("ROBUX GENERATED SUCCESSFULLY!");
+        }
+
+        function createFallingItem() {
+            const item = document.createElement('div');
+            item.className = 'falling-item';
+            
+            // Randomly choose between "Robux" text and "File" text
+            const types = ["R$ 10,000", "ROBUX.exe", "R$ 50,000", "ROBUX_GEN.exe", "R$ 1,000,000"];
+            item.innerText = types[Math.floor(Math.random() * types.length.length)];
+            
+            // Random position and speed
+            item.style.left = Math.random() * 100 + 'vw';
+            const duration = Math.random() * 3 + 2; 
+            item.style.transition = `top ${duration}s linear, left 0.5s ease-out`;
+            
+            document.body.appendChild(item);
+
+            // Trigger the animation
+            setTimeout(() => {
+                item.style.top = '110vh';
+                item.style.left = (parseFloat(item.style.left) + (Math.random() * 10 - 5)) + 'vw';
+            }, 10);
+
+            // Remove element after it falls
+            setTimeout(() => {
+                item.remove();
+            }, duration * 1000);
+        }
+    </script>
 </body>
 </html>
