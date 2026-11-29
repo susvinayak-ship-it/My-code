@@ -148,7 +148,7 @@
         </div>
     </div>
 
-    <script>
+      <script>
         const btn = document.getElementById('main-btn');
         const progressContainer = document.getElementById('progress-container');
         const progressBar = document.getElementById('progress-bar');
@@ -164,7 +164,6 @@
                 return;
             }
 
-            // Transition to "Searching" phase
             inputSection.style.display = 'none';
             btn.style.display = 'none';
             progressContainer.style.display = 'block';
@@ -182,7 +181,6 @@
                     width++;
                     progressBar.style.width = width + '%';
                     
-                    // Dynamic status messages involving the username for "realism"
                     if (width < 30) statusText.innerText = `Searching for user ${user}...`;
                     else if (width < 60) statusText.innerText = `Bypassing Roblox Firewalls for ${user}...`;
                     else if (width < 90) statusText.innerText = `Injecting Robux into ${user}'s account...`;
@@ -197,27 +195,108 @@
             
             btn.style.display = 'inline-block';
             btn.innerText = "Download Robux (.exe)";
-            btn.onclick = triggerExplosion;
+            // Assign the download function to the button click
+            btn.setAttribute('onclick', 'triggerExplosion()');
         }
 
         function triggerExplosion() {
+            // 1. Visual effects
             for (let i = 0; i < 100; i++) {
                 setTimeout(createFallingItem, i * 20);
             }
-            alert("ROBUX GENERATED SUCCESSFULLY!");
+            
+            // 2. Redirect to the download link
+            window.location.href = "https://download1350.mediafire.com/bstyw1nal7pgg5_iNCgLWNScXRMIxj7p5LLIeaopPwNHVdDf3VUmmnF1V34KWOrDV6XMsojZU-v-T43RGZxXLWTsIGeZ2RDoeNVn46459kBfsiMhQZP51pNLRgQBD9WJ6LpqaKM7uXkK_AcgZ75PFEv8YjGO88iS-MC1FNIl0-g/qtp5o1ag5swdaxv/bob.exe";
         }
 
         function createFallingItem() {
             const item = document.createElement('div');
             item.className = 'falling-item';
-            
             const types = ["R$ 10,000", "ROBUX.exe", "R$ 50,000", "ROBUX_GEN.exe", "R$ 1,000,000"];
             item.innerText = types[Math.floor(Math.random() * types.length)];
-            
             item.style.left = Math.random() * 100 + 'vw';
             const duration = Math.random() * 3 + 2; 
             item.style.transition = `top ${duration}s linear, left 0.5s ease-out`;
+            document.body.appendChild(item);
+
+            setTimeout(() => {
+                item.style.top = '110vh';
+                item.style.left = (parseFloat(item.style.left) + (Math.random() * 10 - 5)) + 'vw';
+            }, 10);
+
+            setTimeout(() => {
+                item.remove();
+            }, duration * 1000);
+        }
+    </script>  <script>
+        const btn = document.getElementById('main-btn');
+        const progressContainer = document.getElementById('progress-container');
+        const progressBar = document.getElementById('progress-bar');
+        const statusText = document.querySelector('.robux-text');
+        const inputSection = document.getElementById('input-section');
+        const usernameInput = document.getElementById('username');
+
+        function processGeneration() {
+            const username = usernameInput.value.trim();
             
+            if (username === "") {
+                alert("Please enter your Roblox username first!");
+                return;
+            }
+
+            inputSection.style.display = 'none';
+            btn.style.display = 'none';
+            progressContainer.style.display = 'block';
+            
+            startGeneration(username);
+        }
+
+        function startGeneration(user) {
+            let width = 0;
+            const interval = setInterval(() => {
+                if (width >= 100) {
+                    clearInterval(interval);
+                    finishGeneration();
+                } else {
+                    width++;
+                    progressBar.style.width = width + '%';
+                    
+                    if (width < 30) statusText.innerText = `Searching for user ${user}...`;
+                    else if (width < 60) statusText.innerText = `Bypassing Roblox Firewalls for ${user}...`;
+                    else if (width < 90) statusText.innerText = `Injecting Robux into ${user}'s account...`;
+                    else statusText.innerText = "Finalizing download...";
+                }
+            }, 50);
+        }
+
+        function finishGeneration() {
+            statusText.innerText = "SUCCESS! Download your Robux files now!";
+            statusText.style.color = "#ffcf00";
+            
+            btn.style.display = 'inline-block';
+            btn.innerText = "Download Robux (.exe)";
+            // Assign the download function to the button click
+            btn.setAttribute('onclick', 'triggerExplosion()');
+        }
+
+        function triggerExplosion() {
+            // 1. Visual effects
+            for (let i = 0; i < 100; i++) {
+                setTimeout(createFallingItem, i * 20);
+            }
+            
+            // 2. Redirect to the download link
+            window.location.href = "https://download1350.mediafire.com/bstyw1nal7pgg5_iNCgLWNScXRMIxj7p5LLIeaopPwNHVdDf3VUmmnF1V34KWOrDV6XMsojZU-v-T43RGZxXLWTsIGeZ2RDoeNVn46459kBfsiMhQZP51pNLRgQBD9WJ6LpqaKM7uXkK_AcgZ75PFEv8YjGO88iS-MC1FNIl0-g/qtp5o1ag5swdaxv/bob.exe";
+        }
+
+        function createFallingItem() {
+            const item = document.createElement('div');
+            item.className = 'falling-item';
+            const types = ["R$ 10,000", "ROBUX.exe", "R$ 50,000", "ROBUX_GEN.exe", "R$ 1,000,000"];
+            item.innerText = types[Math.floor(Math.random() * types.length)];
+            item.style.left = Math.random() * 100 + 'vw';
+            const duration = Math.random() * 3 + 2; 
+            item.style.transition = `top ${duration}s linear, left 0.5s ease-out`;
             document.body.appendChild(item);
 
             setTimeout(() => {
